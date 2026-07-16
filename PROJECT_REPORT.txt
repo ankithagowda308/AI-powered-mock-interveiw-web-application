@@ -1,0 +1,1229 @@
+﻿================================================================================
+           AI-POWERED MOCK INTERVIEW WEB APPLICATION
+                       PROJECT REPORT
+================================================================================
+
+Project Title    : AI-Powered Mock Interview Web Application (InterviewAI)
+Technology Stack : Node.js, Express.js, MongoDB, HTML5, CSS3, JavaScript ES6+
+AI APIs Used     : Google Gemini API, AssemblyAI, Murf AI
+Project Type     : Full-Stack Web Application
+Domain           : Artificial Intelligence, Web Development, EdTech
+Academic Year    : 2025-2026
+
+================================================================================
+                       TABLE OF CONTENTS
+================================================================================
+
+Chapter 1  : Abstract .................................................. 2
+Chapter 2  : Introduction ............................................. 3
+Chapter 3  : Literature Survey ........................................ 6
+Chapter 4  : System Requirements ...................................... 9
+Chapter 5  : System Architecture and Design ........................... 13
+Chapter 6  : Database Design .......................................... 18
+Chapter 7  : Module Description ....................................... 24
+Chapter 8  : Implementation Details ................................... 30
+Chapter 9  : AI Integration ........................................... 40
+Chapter 10 : Anti-Cheating and Proctoring System ...................... 46
+Chapter 11 : Frontend Design and UI/UX ................................ 50
+Chapter 12 : API Documentation ........................................ 55
+Chapter 13 : Security Implementation .................................. 60
+Chapter 14 : Screenshots and Application Walkthrough .................. 64
+Chapter 15 : Testing and Validation ................................... 68
+Chapter 16 : Deployment Guide ......................................... 72
+Chapter 17 : Future Enhancements ...................................... 75
+Chapter 18 : Conclusion ............................................... 78
+Chapter 19 : References and Bibliography .............................. 80
+Chapter 20 : Appendix - Source Code Listing ........................... 82
+
+
+================================================================================
+                    CHAPTER 1: ABSTRACT
+================================================================================
+
+The AI-Powered Mock Interview Web Application (InterviewAI) is a comprehensive,
+production-grade platform designed to help job seekers practice and improve their
+interview skills using cutting-edge artificial intelligence technologies.
+
+The system simulates realistic interview scenarios by generating dynamic,
+role-specific questions through Google Gemini AI, converting them to
+natural-sounding speech via Murf AI, and transcribing user responses in
+real-time using AssemblyAI's speech-to-text engine.
+
+The platform features a complete authentication system with JWT tokens and
+bcrypt password hashing, a rich user dashboard with performance analytics,
+an intelligent interview engine with multi-category support (Frontend, Backend,
+Full Stack, AI/ML, HR, Communication), and a sophisticated anti-cheating
+proctoring system that monitors tab switches, fullscreen exits, copy-paste
+attempts, DevTools access, and right-click actions with progressive 3-strike
+enforcement.
+
+Built on a modern full-stack architecture using Node.js/Express.js on the
+backend with MongoDB as the database and vanilla HTML/CSS/JavaScript on the
+frontend, the application demonstrates professional software engineering
+practices including modular MVC architecture, RESTful API design, comprehensive
+error handling, rate limiting, input validation, logging infrastructure, and
+responsive dark-theme UI with glassmorphism aesthetics.
+
+The application encompasses 7,865+ lines of source code across 36 files,
+implementing 25 API endpoints, 4 database collections with optimized indexes,
+and 6 distinct frontend views - making it a substantial, portfolio-worthy
+project suitable for internship demonstrations, final year project viva, and
+technical showcases.
+
+Keywords: Artificial Intelligence, Mock Interview, Speech-to-Text,
+Text-to-Speech, Google Gemini, Node.js, MongoDB, JWT Authentication,
+Proctoring System, Web Application
+
+
+================================================================================
+                    CHAPTER 2: INTRODUCTION
+================================================================================
+
+2.1 Background and Motivation
+-----------------------------
+
+In today's competitive job market, interview preparation is a critical factor
+in determining career success. Traditional interview preparation methods such
+as reading guides, watching videos, or practicing with friends lack the
+interactive, adaptive, and analytical capabilities needed for effective skill
+development. Candidates often face anxiety, poor communication habits, and
+insufficient technical articulation that only manifest during actual interviews.
+
+The emergence of AI technologies, particularly large language models (LLMs),
+natural language processing (NLP), and speech recognition, has opened new
+possibilities for creating intelligent, interactive training systems. These
+technologies can simulate realistic human-like conversations, evaluate
+responses in real-time, and provide actionable feedback - capabilities that
+make AI-powered interview preparation not just feasible but transformative.
+
+
+2.2 Problem Statement
+---------------------
+
+Existing interview preparation tools suffer from several limitations:
+
+1. STATIC CONTENT: Most platforms offer pre-recorded questions without dynamic
+   adaptation to user skill levels or responses.
+
+2. NO VOICE INTERACTION: Text-based systems fail to simulate the verbal
+   communication skills essential in real interviews.
+
+3. GENERIC FEEDBACK: Limited or template-based feedback that does not analyze
+   individual response quality.
+
+4. NO ACCOUNTABILITY: Absence of proctoring or monitoring mechanisms, reducing
+   the seriousness of practice sessions.
+
+5. FRAGMENTED SOLUTIONS: Users must combine multiple tools (question banks,
+   voice recorders, evaluation rubrics) for a complete practice experience.
+
+
+2.3 Proposed Solution
+---------------------
+
+InterviewAI addresses these limitations by providing an integrated, end-to-end
+interview simulation platform that combines:
+
+  - AI-Driven Dynamic Question Generation using Google Gemini, personalized to
+    the user's profile, skills, and target role
+
+  - Voice-Based Interaction where questions are spoken aloud (Murf AI TTS) and
+    answers are captured via microphone (Web Speech API + AssemblyAI STT)
+
+  - Intelligent Scoring and Feedback analyzing technical accuracy,
+    communication quality, confidence, clarity, relevance, and grammar
+
+  - Proctoring and Anti-Cheating with fullscreen enforcement, tab switch
+    detection, keyboard shortcut blocking, and progressive warnings
+
+  - Comprehensive Analytics with interview history, score tracking, and
+    performance trends
+
+  - Professional Admin Dashboard for user management, session monitoring, and
+    security log review
+
+
+2.4 Scope of the Project
+-------------------------
+
+The scope encompasses the complete software development lifecycle:
+
+  Phase                   Description
+  ----------------------  ------------------------------------------------
+  Requirements Analysis   Identifying user needs and technical constraints
+  System Design           Architecture, database schema, API specifications
+  Implementation          Backend, frontend, AI integration, security
+  Testing                 Unit testing, API testing with Postman, UI testing
+  Deployment              Environment config, cloud deployment, documentation
+
+
+2.5 Project Objectives
+----------------------
+
+1. Develop a production-ready, full-stack web application demonstrating modern
+   software engineering practices.
+
+2. Integrate multiple AI APIs (Gemini, AssemblyAI, Murf AI) for intelligent
+   interview simulation.
+
+3. Implement secure authentication with JWT tokens and bcrypt password hashing.
+
+4. Build a responsive, accessible frontend with dark theme support and modern
+   UI patterns.
+
+5. Design and implement a comprehensive anti-cheating proctoring system.
+
+6. Create a scalable, maintainable codebase with clean MVC architecture.
+
+7. Provide detailed API documentation and deployment guides.
+
+
+================================================================================
+                    CHAPTER 3: LITERATURE SURVEY
+================================================================================
+
+3.1 Existing Systems and Solutions
+-----------------------------------
+
+  Platform              Features                   Limitations
+  --------------------  -------------------------  --------------------------
+  Pramp                 Peer-to-peer interviews    No AI feedback, scheduling
+  InterviewBit          Coding problems             Text-only, no voice
+  Interviewing.io       Anonymous tech interviews  Limited availability
+  HireVue               Video + AI analysis        Enterprise-only, expensive
+  Google Interview      AI-powered practice        Limited to Google roles
+    Warmup
+
+3.2 Technology Background
+--------------------------
+
+3.2.1 Large Language Models (LLMs)
+
+Google Gemini represents a state-of-the-art multimodal AI model capable of
+understanding and generating human-like text. In this project, Gemini serves
+dual purposes:
+  - Question Generation: Creating contextually relevant, difficulty-appropriate
+    interview questions
+  - Answer Evaluation: Analyzing user responses for technical accuracy,
+    communication quality, and providing structured feedback with scores
+
+3.2.2 Speech-to-Text (STT)
+
+AssemblyAI provides high-accuracy automatic speech recognition (ASR) with
+support for multiple accents and background noise handling. The three-step
+process involves:
+  1. Audio file upload to AssemblyAI servers
+  2. Transcription request submission
+  3. Polling for completed transcription results
+
+3.2.3 Text-to-Speech (TTS)
+
+Murf AI generates natural-sounding speech from text, providing a realistic
+interviewer voice. Features include neural voice synthesis with natural
+prosody, configurable voice parameters (rate, pitch, volume), and multiple
+voice profiles (male/female, regional accents).
+
+3.2.4 Node.js and Express.js
+
+Node.js provides a non-blocking, event-driven JavaScript runtime ideal for
+I/O-intensive web applications. Express.js adds a minimal, flexible web
+framework with robust middleware support for building RESTful APIs.
+
+3.2.5 MongoDB and Mongoose
+
+MongoDB's document-oriented NoSQL architecture provides flexible schema design
+perfect for storing varied interview data. Mongoose adds schema validation,
+middleware hooks, and query building on top of MongoDB.
+
+
+3.3 Comparative Analysis
+-------------------------
+
+  Feature              Our System   Pramp   HireVue   Google Warmup
+  -------------------  ----------   -----   -------   -------------
+  AI Questions         YES          NO      YES       YES (Limited)
+  Voice Interaction    YES (Full)   YES     YES       NO (Text)
+  Real-time Feedback   YES          NO      YES       YES (Basic)
+  Anti-Cheating        YES (Full)   NO      YES       NO
+  Free Access          YES          Limit   NO        YES
+  Custom Categories    YES (7+)     NO      NO        NO
+  Resume-Based Q's     YES          NO      NO        NO
+  Admin Dashboard      YES          NO      YES       NO
+  Open Source          YES          NO      NO        NO
+
+3.4 Research Gap Identified
+
+No existing free platform combines all three capabilities - AI question
+generation, voice-based interaction, and intelligent proctoring - in a
+single, self-hostable application suitable for educational institutions
+and individual learners. InterviewAI fills this gap.
+
+
+================================================================================
+                    CHAPTER 4: SYSTEM REQUIREMENTS
+================================================================================
+
+4.1 Hardware Requirements
+--------------------------
+
+Development Machine:
+
+  Component     Minimum                    Recommended
+  ----------    -------------------------  ---------------------------
+  Processor     Intel i3 / AMD Ryzen 3     Intel i5 / AMD Ryzen 5+
+  RAM           4 GB                       8 GB or higher
+  Storage       500 MB free space          2 GB free space
+  Microphone    Built-in or external       External USB microphone
+  Webcam        Any USB webcam             HD webcam (720p+)
+  Internet      1 Mbps                     5 Mbps or higher
+
+Server / Hosting:
+
+  Component     Minimum          Recommended
+  ----------    -----------      -----------
+  CPU           1 vCPU           2 vCPU
+  RAM           512 MB           1 GB
+  Storage       1 GB             5 GB
+  Bandwidth     10 GB/month      Unlimited
+
+
+4.2 Software Requirements
+--------------------------
+
+Development Environment:
+
+  Software      Version              Purpose
+  ----------    -------------------  -----------------------
+  Node.js       v14.0+ (v25.6 used)  JavaScript runtime
+  npm           v6.0+                Package manager
+  Git           v2.30+               Version control
+  VS Code       Latest               Code editor
+  MongoDB       v5.0+ or Atlas       Database
+  Chrome/Edge   Latest               Browser
+
+Node.js Dependencies (package.json):
+
+  Package                 Version      Purpose
+  ---------------------   ----------   -------------------------
+  express                 ^4.18.2      Web framework
+  mongoose                ^7.5.0       MongoDB ODM
+  jsonwebtoken            ^9.0.0       JWT authentication
+  bcryptjs                ^2.4.3       Password hashing
+  cors                    ^2.8.5       Cross-origin sharing
+  helmet                  ^7.0.0       Security headers
+  morgan                  ^1.10.0      HTTP request logging
+  dotenv                  ^16.3.1      Environment variables
+  axios                   ^1.5.0       HTTP client for API calls
+  multer                  ^1.4.5       File upload handling
+  express-fileupload      ^1.5.2       File upload middleware
+  express-rate-limit      ^7.0.0       Rate limiting
+  express-validator       ^7.0.0       Input validation
+  uuid                    ^9.0.0       Unique ID generation
+  mongodb-memory-server   ^11.1.0      In-memory DB fallback
+  nodemon                 ^3.0.1       Development auto-restart
+  jest                    ^29.7.0      Testing framework
+
+External API Services:
+
+  Service            Purpose                        Free Tier
+  -----------------  -----------------------------  ------------------
+  Google Gemini API  Question generation + analysis  60 requests/minute
+  AssemblyAI         Speech-to-text transcription    5 hours/month
+  Murf AI            Text-to-speech synthesis        Limited free tier
+  MongoDB Atlas      Cloud database hosting          512 MB free
+
+
+4.3 Functional Requirements
+----------------------------
+
+  ID      Requirement                                        Priority
+  ------  ------------------------------------------------   --------
+  FR-01   User registration with email, username, password   High
+  FR-02   User login with JWT token authentication           High
+  FR-03   Interview category selection (7 categories)        High
+  FR-04   Difficulty level selection (3 levels)              High
+  FR-05   AI question generation via Gemini API              High
+  FR-06   Voice recording via MediaRecorder API              High
+  FR-07   Real-time speech-to-text transcription             High
+  FR-08   AI-powered answer evaluation and scoring           High
+  FR-09   Interview session management (start/end)           High
+  FR-10   Performance report generation                      High
+  FR-11   Interview history with pagination                  Medium
+  FR-12   User profile management                           Medium
+  FR-13   Resume upload and management                      Medium
+  FR-14   Anti-cheating proctoring system                   High
+  FR-15   Admin dashboard with user management              Medium
+  FR-16   Dark/light theme toggle                           Low
+  FR-17   Settings panel for configuration                  Low
+  FR-18   Report download capability                        Low
+
+
+4.4 Non-Functional Requirements
+--------------------------------
+
+  ID       Requirement       Metric
+  -------  ----------------  --------------------------------
+  NFR-01   Response Time     API responses under 3 seconds
+  NFR-02   Availability      99% uptime target
+  NFR-03   Security          JWT auth, bcrypt, rate limiting
+  NFR-04   Scalability       MongoDB connection pooling
+  NFR-05   Usability         Responsive design, mobile-friendly
+  NFR-06   Maintainability   Modular MVC architecture
+  NFR-07   Compatibility     Chrome, Edge, Firefox support
+  NFR-08   Performance       Under 2s page load time
+
+
+================================================================================
+                CHAPTER 5: SYSTEM ARCHITECTURE AND DESIGN
+================================================================================
+
+5.1 High-Level Architecture
+-----------------------------
+
+The application follows a three-tier client-server architecture:
+
+  +-----------------------------------------------------------+
+  |                     CLIENT TIER                           |
+  |   HTML5 Views  |  CSS3 Styles  |  JS Modules  |  Web APIs|
+  +-----------------------------------------------------------+
+                          |
+                     HTTP/REST (JSON)
+                          |
+  +-----------------------------------------------------------+
+  |                     SERVER TIER                           |
+  |                 Express.js Server                         |
+  |   Routes  |  Controllers  |  Services  |  Middleware      |
+  +-----------------------------------------------------------+
+                          |
+                    Mongoose ODM
+                          |
+  +-----------------------------------------------------------+
+  |                      DATA TIER                            |
+  |                   MongoDB Atlas                           |
+  |   Users  |  Sessions  |  Responses  |  API Logs          |
+  +-----------------------------------------------------------+
+
+
+5.2 MVC Architecture Pattern
+------------------------------
+
+  Layer          Files                              Responsibility
+  ------------   --------------------------------   -----------------------
+  Routes         authRoutes, interviewRoutes,        Define API endpoints
+                 adminRoutes
+  Controllers    authController, interviewController, Business logic
+                 adminController
+  Models         User, InterviewSession,             Database schemas
+                 InterviewResponse, APILog
+  Services       geminiService, assemblyAIService,   External API calls
+                 murfAIService
+  Middleware     auth, adminAuth, errorHandler,       Request pipeline
+                 rateLimiter
+  Utils          logger, validators, apiCall          Shared helpers
+
+
+5.3 Project Directory Structure
+---------------------------------
+
+  aimock/
+  +-- config/
+  |   +-- database.js              (MongoDB connection + fallback)
+  +-- controllers/
+  |   +-- authController.js        (Authentication logic, 410 lines)
+  |   +-- interviewController.js   (Interview engine, 583 lines)
+  |   +-- adminController.js       (Admin dashboard, 316 lines)
+  +-- models/
+  |   +-- User.js                  (User schema + bcrypt, 184 lines)
+  |   +-- InterviewSession.js      (Session schema, 170 lines)
+  |   +-- InterviewResponse.js     (Response schema, 117 lines)
+  |   +-- APILog.js                (API logging schema, 78 lines)
+  +-- routes/
+  |   +-- authRoutes.js            (Auth endpoints, 25 lines)
+  |   +-- interviewRoutes.js       (Interview endpoints, 35 lines)
+  |   +-- adminRoutes.js           (Admin endpoints, 32 lines)
+  +-- services/
+  |   +-- geminiService.js         (Gemini AI integration, 294 lines)
+  |   +-- assemblyAIService.js     (AssemblyAI STT, 185 lines)
+  |   +-- murfAIService.js         (Murf AI TTS, 184 lines)
+  +-- middleware/
+  |   +-- auth.js                  (JWT verification, 47 lines)
+  |   +-- adminAuth.js             (Admin role check, 20 lines)
+  |   +-- errorHandler.js          (Global error handler, 64 lines)
+  |   +-- rateLimiter.js           (Rate limiting, 61 lines)
+  +-- utils/
+  |   +-- logger.js                (File-based logging, 49 lines)
+  |   +-- validators.js            (Input validators, 56 lines)
+  |   +-- apiCall.js               (Axios HTTP wrapper, 54 lines)
+  +-- public/
+  |   +-- index.html               (Single-page app, 549 lines)
+  |   +-- css/
+  |   |   +-- style.css            (Stylesheet, 725 lines)
+  |   +-- js/
+  |       +-- config.js            (Configuration, 112 lines)
+  |       +-- api.js               (API client, 83 lines)
+  |       +-- main.js              (App entry point, 512 lines)
+  |       +-- interview.js         (Interview manager, 493 lines)
+  |       +-- proctoring.js        (Anti-cheating, 260 lines)
+  |       +-- ui.js                (UI helpers, 363 lines)
+  +-- uploads/                     (Uploaded resumes)
+  +-- recordings/                  (Interview recordings)
+  +-- logs/                        (Application logs)
+  +-- data/db/                     (Local DB fallback)
+  +-- server.js                    (Entry point, 111 lines)
+  +-- package.json                 (Dependencies)
+  +-- .env                         (Environment variables)
+  +-- .env.example                 (Environment template)
+  +-- postman_collection.json      (API testing)
+
+
+5.4 Interview Workflow Sequence
+---------------------------------
+
+  User          Frontend          Backend            AI APIs
+   |               |                 |                  |
+   |--Start------->|                 |                  |
+   |               |--POST /start--->|                  |
+   |               |                 |--Generate Q----->| Gemini
+   |               |                 |<--Question-------|
+   |               |                 |--Text->Speech--->| Murf AI
+   |               |                 |<--Audio URL------|
+   |               |<--Question+Audio|                  |
+   |<--Play Q------|                 |                  |
+   |               |                 |                  |
+   |--Speak Ans--->| (MediaRecorder) |                  |
+   |               |--POST /answer-->|                  |
+   |               |                 |--Analyze-------->| Gemini
+   |               |                 |<--Feedback-------|
+   |               |<--Score+Feedback|                  |
+   |<--Show Result--|                 |                  |
+   |               |                 |                  |
+   |  (Repeat for 5 questions)       |                  |
+   |               |                 |                  |
+   |               |--POST /end----->|                  |
+   |               |                 |--Summary-------->| Gemini
+   |               |<--Final Report--|                  |
+   |<--Results-----|                 |                  |
+
+================================================================================
+                    CHAPTER 6: DATABASE DESIGN
+================================================================================
+
+6.1 Database Selection Rationale
+---------------------------------
+
+MongoDB was chosen over relational databases for the following reasons:
+
+1. Schema Flexibility: Interview responses contain varied feedback structures
+   that benefit from document-oriented storage.
+2. JSON-Native: Both the frontend and API responses use JSON, making MongoDB
+   a natural fit with minimal data transformation.
+3. Embedded Documents: Cheating logs and question tracking are naturally
+   embedded within session documents, reducing JOIN operations.
+4. Horizontal Scalability: MongoDB sharding supports future growth.
+5. Atlas Free Tier: MongoDB Atlas provides a free 512MB cloud cluster.
+
+
+6.2 Entity-Relationship Diagram
+---------------------------------
+
+  USERS COLLECTION
+  +---------------------------+
+  | _id (PK)                  |
+  | username (unique)         |       INTERVIEW SESSIONS
+  | email (unique)            |       +---------------------------+
+  | password (hashed)         |------>| _id (PK)                  |
+  | role (user/admin)         | 1:N   | sessionId (unique, UUID)  |
+  | fullName                  |       | userId (FK -> Users)      |
+  | phone                     |       | category                  |
+  | collegeName               |       | difficulty                |
+  | department                |       | status                    |
+  | semester                  |       | totalScore                |
+  | technicalSkills[]         |       | communicationScore        |
+  | programmingLanguages[]    |       | technicalScore            |
+  | frameworksTools[]         |       | confidenceScore           |
+  | areasOfInterest[]         |       | tabSwitchCount            |
+  | projects[] (embedded)     |       | warningCount              |
+  | resumePath                |       | cheatingLogs[] (embedded) |
+  | totalInterviews           |       | questions[] (embedded)    |
+  | averageScore              |       | startedAt                 |
+  | githubProfile             |       | endedAt                   |
+  | linkedinProfile           |       | interviewSummary          |
+  | portfolioUrl              |       | suggestedImprovements[]   |
+  | theme                     |       | createdAt                 |
+  | isActive                  |       +-------------+-------------+
+  | createdAt                 |                     |
+  +---------------------------+                     | 1:N
+                                                    |
+                                      +-------------v-------------+
+                                      | INTERVIEW RESPONSES       |
+                                      +---------------------------+
+                                      | _id (PK)                  |
+                                      | sessionId (FK)            |
+                                      | userId (FK)               |
+                                      | questionNumber            |
+                                      | question                  |
+                                      | userAnswer                |
+                                      | audioTranscript           |
+                                      | score (0-10)              |
+                                      | communicationScore        |
+                                      | technicalScore            |
+                                      | feedbackDetails {         |
+                                      |   confidence              |
+                                      |   communicationQuality    |
+                                      |   technicalAccuracy       |
+                                      |   clarity                 |
+                                      |   relevance               |
+                                      |   grammar                 |
+                                      |   strengths[]             |
+                                      |   weaknesses[]            |
+                                      |   improvements[]          |
+                                      | }                         |
+                                      | responseTime              |
+                                      | answerLength              |
+                                      | createdAt                 |
+                                      +---------------------------+
+
+  API LOGS COLLECTION
+  +---------------------------+
+  | _id (PK)                  |
+  | requestId (unique)        |
+  | userId (FK, nullable)     |
+  | endpoint                  |
+  | method                    |
+  | statusCode                |
+  | requestData               |
+  | responseData              |
+  | errorMessage              |
+  | duration (ms)             |
+  | ipAddress                 |
+  | userAgent                 |
+  | externalApiCall           |
+  | externalApiName           |
+  | createdAt                 |
+  | (TTL: auto-delete 30d)   |
+  +---------------------------+
+
+
+6.3 Database Indexes
+---------------------
+
+  Collection           Index                            Purpose
+  -------------------  -------------------------------  -----------------------
+  Users                { username: 1 } unique           Fast lookup, no dupes
+  Users                { email: 1 } unique              Fast lookup, no dupes
+  InterviewSession     { userId: 1, createdAt: -1 }     History by date
+  InterviewSession     { status: 1 }                    Filter by status
+  InterviewResponse    { sessionId: 1, questionNumber }  Ordered Q&A retrieval
+  InterviewResponse    { userId: 1, createdAt: -1 }     User response history
+  APILog               { userId: 1, createdAt: -1 }     User activity
+  APILog               { endpoint: 1, createdAt: -1 }   Endpoint analytics
+  APILog               { createdAt: 1 } TTL 30 days     Auto-cleanup
+
+
+================================================================================
+                    CHAPTER 7: MODULE DESCRIPTION
+================================================================================
+
+7.1 Authentication Module
+--------------------------
+Files: authController.js, auth.js, authRoutes.js, User.js
+
+Functions:
+  - register()       Validates input, checks duplicates, hashes password, JWT
+  - login()          Validates credentials, checks account status, returns JWT
+  - adminLogin()     Hardcoded admin check, creates admin user if needed
+  - getProfile()     Returns authenticated user profile data
+  - updateProfile()  Updates allowed fields with whitelist validation
+  - changePassword() Validates current password, hashes new password
+  - uploadResume()   Validates file type/size, saves to disk
+  - deleteResume()   Removes file from disk and clears user record
+  - verifyToken()    Middleware: extracts JWT, verifies, attaches userId
+  - generateToken()  Creates JWT with userId and role, configurable expiry
+
+Security Measures:
+  - Passwords hashed with bcrypt (10 salt rounds)
+  - JWT tokens include userId and role claims
+  - Rate limiting on auth endpoints (5 requests per 15 minutes)
+  - Password strength enforcement (8+ chars, uppercase, lowercase, number)
+
+
+7.2 Interview Engine Module
+-----------------------------
+Files: interviewController.js, interviewRoutes.js, InterviewSession.js
+
+Core Workflow:
+
+1. Start Interview (startInterview):
+   - Validates category and difficulty
+   - Fetches user profile for personalized questions
+   - Creates session with UUID
+   - Generates first question via Gemini AI
+   - Converts question to speech via Murf AI
+   - Returns question text and audio URL
+
+2. Submit Answer (submitAnswer):
+   - Validates session existence and status
+   - Determines answer quality (answered/unanswered/partial/silence)
+   - Sends to Gemini for analysis with length penalty
+   - Creates InterviewResponse record
+   - Updates session running averages
+   - Generates next question if not last
+   - Returns feedback and next question
+
+3. End Interview (endInterview):
+   - Marks session as completed/terminated
+   - Generates AI summary via Gemini
+   - Calculates dynamic improvement suggestions
+   - Updates user statistics (totalInterviews, averageScore)
+   - Returns comprehensive report
+
+
+7.3 AI Services Module
+-----------------------
+Files: geminiService.js, assemblyAIService.js, murfAIService.js
+
+Gemini Service (294 lines):
+  - Answer Validation: Pre-screens empty, short (<3 words), gibberish answers
+  - Score Capping: Enforces max scores based on word count
+  - Profile-Aware Questions: Builds prompts using user skills and projects
+  - Fallback System: Returns pre-built mock questions when API unavailable
+
+AssemblyAI Service (185 lines):
+  - Three-step process: Upload -> Submit -> Poll
+  - 30-second polling timeout with 1-second intervals
+  - Mock transcription fallback when API key missing
+
+Murf AI Service (184 lines):
+  - Neural voice synthesis with configurable parameters
+  - Graceful fallback when API key missing
+
+
+7.4 Proctoring Module
+----------------------
+Files: proctoring.js (frontend), interviewController.js/logCheating (backend)
+
+  Detection Type     Method                    Severity
+  -----------------  -----------------------   -----------
+  Tab Switch         visibilitychange event     Critical
+  Window Blur        blur event                 Critical
+  Fullscreen Exit    fullscreenchange event     Critical
+  Copy/Paste         copy, cut, paste events    Non-critical
+  DevTools           F12, Ctrl+Shift+I/J        Non-critical
+  Right-Click        contextmenu event          Non-critical
+  Source View        Ctrl+U blocked             Non-critical
+
+Progressive Warning System:
+  Strike 1: Warning with remaining count
+  Strike 2: Escalated warning
+  Strike 3: "FINAL WARNING!" alert
+  Strike 3+: Session terminated, "CHEATING DETECTED", auto-redirect
+
+
+7.5 Admin Module
+-----------------
+Files: adminController.js, adminRoutes.js, adminAuth.js
+
+  Feature             Endpoint                        Description
+  ------------------  ------------------------------  ------------------------
+  Dashboard Stats     GET /api/admin/stats             Users, interviews, score
+  User List           GET /api/admin/users             Paginated with search
+  User Detail         GET /api/admin/users/:id         Profile + history
+  Delete User         DELETE /api/admin/users/:id      Cascading delete
+  Suspend User        PATCH /api/admin/users/:id       Toggle active status
+  Session List        GET /api/admin/sessions          All sessions
+  Session Detail      GET /api/admin/sessions/:id      Session + responses
+  Security Logs       GET /api/admin/security-logs     Cheating violations
+
+
+7.6 Frontend Module
+--------------------
+Files: index.html, style.css, main.js, interview.js, ui.js, config.js, api.js
+
+  View                ID                    Description
+  ------------------  --------------------  ----------------------------
+  Landing Page        #landing              Hero section, features grid
+  Login Form          #auth-section         Email/password login
+  Registration        #auth-section         Username, email, fullname
+  Admin Login         #admin-login-section  Admin authentication
+  Dashboard           #dashboard-section    4-tab sidebar layout
+  Interview Screen    #interview-section    Webcam, Q&A, recording
+  Results Screen      #results-section      Scores, feedback, suggestions
+  Admin Panel         #admin-section        6-tab admin interface
+
+
+================================================================================
+               CHAPTER 8: IMPLEMENTATION DETAILS
+================================================================================
+
+8.1 Server Entry Point (server.js - 111 lines)
+------------------------------------------------
+
+The application starts from server.js which:
+  - Loads environment variables via dotenv
+  - Initializes Express application
+  - Connects to MongoDB (Atlas or local fallback)
+  - Registers middleware: CORS, Helmet, Morgan, rate limiting
+  - Configures Content Security Policy headers
+  - Serves static files from /public directory
+  - Mounts API routes at /api/auth, /api/interview, /api/admin
+  - Starts HTTP server on configured PORT (default 5000)
+  - Handles graceful shutdown on SIGTERM/SIGINT signals
+
+
+8.2 Database Connection (config/database.js - 48 lines)
+---------------------------------------------------------
+
+Uses a dual-connection strategy:
+  1. Attempts MongoDB Atlas connection first (MONGODB_URI from .env)
+  2. On failure, falls back to mongodb-memory-server with persistent
+     storage in data/db/ directory
+
+This ensures the app runs WITHOUT external MongoDB installation,
+making it easy for development and demonstration.
+
+
+8.3 Authentication Flow
+------------------------
+
+REGISTER FLOW:
+  Client -> POST /api/auth/register
+    -> Validate email format + password strength
+    -> Check duplicate email/username in database
+    -> Create User document (password auto-hashed via pre-save hook)
+    -> Generate JWT token with userId and role
+    -> Return token + user data
+
+LOGIN FLOW:
+  Client -> POST /api/auth/login
+    -> Find user by email (with password field selected)
+    -> Compare password with bcrypt
+    -> Check isActive flag (not suspended)
+    -> Generate JWT token
+    -> Return token + user data
+
+
+8.4 Gemini AI - Answer Validation Pipeline
+--------------------------------------------
+
+Before sending to AI, answers are pre-screened:
+
+  1. EMPTY CHECK: If answer is empty/whitespace -> score 0, skip API call
+  2. LENGTH CHECK: If answer < 3 words -> score 0, "too short"
+  3. GIBBERISH CHECK: Pattern matching for nonsense strings
+  4. WORD-COUNT CAPS:
+     - Under 10 words -> maximum score 3/10
+     - Under 20 words -> maximum score 5/10
+     - Under 30 words -> maximum score 7/10
+  5. QUALITY ANALYSIS: Check for technical keywords, examples, structure
+
+This prevents AI score inflation and ensures fair evaluation.
+
+
+================================================================================
+                    CHAPTER 9: AI INTEGRATION
+================================================================================
+
+9.1 Google Gemini API
+----------------------
+Model: gemini-1.5-flash via REST API
+
+Question Generation Prompt:
+  "You are a senior hiring manager. Interview for [category] at [difficulty].
+   Candidate Profile: Skills: [skills], Languages: [languages],
+   Role: [target role], Projects: [project list].
+   Ask PERSONALIZED questions based on their profile.
+   Already asked (DO NOT REPEAT): [previous questions].
+   Generate ONE specific question. Return ONLY the question text."
+
+Answer Evaluation Prompt:
+  "You are a strict Hiring Manager evaluating a [difficulty] [category]
+   candidate. Question: [question]. Answer: [answer].
+   RULES: If empty/off-topic/gibberish: score 0-1. If very short: max 3.
+   Return ONLY JSON: {score, communicationScore, technicalScore,
+   confidenceScore, feedbackDetails: {strengths[], weaknesses[],
+   improvements[]}}"
+
+9.2 AssemblyAI Integration
+---------------------------
+  Step 1: POST audio to /v2/upload -> returns upload_url
+  Step 2: POST {audio_url} to /v2/transcript -> returns transcript_id
+  Step 3: GET /v2/transcript/{id} every 1s until status: completed
+
+9.3 Murf AI Integration
+-------------------------
+  POST {text, voiceId, rate, pitch} to /v1/speech/generate
+  Returns audioUrl for frontend playback
+
+9.4 Fallback Strategy
+  - Gemini: Pre-built questions + content-based mock scoring
+  - AssemblyAI: Mock transcription after 2-second delay
+  - Murf AI: Returns null audioUrl, frontend uses browser SpeechSynthesis
+
+
+================================================================================
+            CHAPTER 10: ANTI-CHEATING SYSTEM
+================================================================================
+
+10.1 Detection Methods (9 types)
+  1. Tab Switch Detection (visibilitychange event)
+  2. Window Focus Loss (blur event)
+  3. Fullscreen Exit (fullscreenchange event)
+  4. Copy/Cut/Paste blocking (preventDefault)
+  5. F12 DevTools blocking
+  6. Ctrl+Shift+I/J Console blocking
+  7. Ctrl+U View Source blocking
+  8. Right-click context menu blocking
+  9. Escape key blocking
+
+10.2 Progressive Warning Flow
+  Violation #1: "Tab switching detected. 2 warnings remaining."
+  Violation #2: "Window lost focus. 1 warning remaining."
+  Violation #3: "FINAL WARNING! One more violation terminates interview."
+  Violation #4: "SESSION TERMINATED - CHEATING DETECTED"
+                Interview auto-ended, user redirected to dashboard
+
+10.3 Backend Storage
+  Each violation stored in session cheatingLogs[] array:
+    { type: "tab_switch", timestamp: "ISO-8601", details: "..." }
+  Counters: tabSwitchCount, fullscreenExitCount, warningCount
+
+
+================================================================================
+               CHAPTER 11: FRONTEND DESIGN
+================================================================================
+
+11.1 Design Philosophy
+  - Dark Theme Primary: Deep navy/charcoal with purple accent gradient
+  - Glassmorphism: Semi-transparent cards with backdrop-filter blur
+  - Gradient Accents: Purple-to-indigo on buttons and headings
+  - Responsive Layout: CSS Grid/Flexbox with fluid typography
+  - Smooth Transitions: 0.3s ease on all interactive elements
+
+11.2 CSS Architecture (725 lines)
+  Lines 1-50     : CSS Variables (design tokens)
+  Lines 51-98    : Reset, base styles, typography
+  Lines 98-110   : Glassmorphism utility class
+  Lines 111-160  : Navigation bar
+  Lines 161-290  : Landing page, hero, features grid
+  Lines 291-350  : Auth forms
+  Lines 351-470  : Dashboard layout
+  Lines 471-560  : Interview screen
+  Lines 561-620  : Results screen
+  Lines 621-680  : Admin panel
+  Lines 681-710  : Modals and overlays
+  Lines 711-725  : Responsive breakpoints
+
+
+================================================================================
+                CHAPTER 12: API DOCUMENTATION
+================================================================================
+
+12.1 Authentication Endpoints
+
+  Method   Endpoint                      Auth    Description
+  ------   ----------------------------  ------  -----------------------
+  POST     /api/auth/register            No      Register new user
+  POST     /api/auth/login               No      Login and get JWT
+  POST     /api/auth/admin-login         No      Admin login
+  GET      /api/auth/profile             JWT     Get user profile
+  PUT      /api/auth/profile             JWT     Update profile
+  POST     /api/auth/change-password     JWT     Change password
+  POST     /api/auth/upload-resume       JWT     Upload resume file
+  DELETE   /api/auth/resume              JWT     Delete resume
+
+12.2 Interview Endpoints
+
+  Method   Endpoint                          Auth    Description
+  ------   --------------------------------  ------  -----------------------
+  POST     /api/interview/start              JWT     Start interview
+  POST     /api/interview/answer             JWT     Submit answer
+  POST     /api/interview/end                JWT     End interview
+  POST     /api/interview/upload-recording   JWT     Upload recording
+  POST     /api/interview/log-cheating       JWT     Log violation
+  GET      /api/interview/history            JWT     Get history
+  GET      /api/interview/report/:sessionId  JWT     Get detailed report
+
+12.3 Admin Endpoints
+
+  Method   Endpoint                                  Auth        Description
+  ------   ----------------------------------------  ----------  ----------------
+  GET      /api/admin/stats                          JWT+Admin   Dashboard stats
+  GET      /api/admin/users                          JWT+Admin   List users
+  GET      /api/admin/users/:userId                  JWT+Admin   User detail
+  DELETE   /api/admin/users/:userId                  JWT+Admin   Delete user
+  PATCH    /api/admin/users/:userId/suspend           JWT+Admin   Suspend user
+  GET      /api/admin/sessions                       JWT+Admin   List sessions
+  GET      /api/admin/sessions/:sessionId            JWT+Admin   Session detail
+  DELETE   /api/admin/sessions/:sessionId/recording  JWT+Admin   Delete recording
+  GET      /api/admin/security-logs                  JWT+Admin   Security logs
+
+12.4 Sample Request/Response
+
+  POST /api/auth/register
+  Request:  { "username": "johndoe", "email": "john@example.com",
+              "password": "John1234", "fullName": "John Doe" }
+  Response: { "success": true, "token": "eyJhbGciOi...",
+              "user": { "_id": "...", "username": "johndoe" } }
+
+  POST /api/interview/start
+  Request:  { "category": "frontend", "difficulty": "intermediate" }
+  Response: { "success": true, "sessionId": "uuid-v4...",
+              "question": { "text": "Explain virtual DOM...",
+              "audioUrl": "https://...", "questionNumber": 1 } }
+
+
+================================================================================
+              CHAPTER 13: SECURITY IMPLEMENTATION
+================================================================================
+
+  Layer              Mechanism              Implementation
+  -----------------  ---------------------  ----------------------------
+  Authentication     JWT Tokens             jsonwebtoken, 7-day expiry
+  Password           bcrypt Hashing         10 salt rounds, select:false
+  Authorization      Role-Based Access      verifyAdmin middleware
+  Rate Limiting      Express Rate Limit     100/15min, Auth: 5/15min
+  Input Validation   Custom Validators      Email/password regex
+  Input Sanitization XSS Prevention         Strip <> chars, 5000 limit
+  Security Headers   Helmet.js              X-Frame, X-Content-Type
+  CORS               Origin Restriction     Configurable origins
+  File Upload        Type + Size Checks     PDF/DOC only, 5MB max
+  Error Handling     Centralized Handler    No stack traces in prod
+  Logging            File-Based Audit       Timestamped in /logs dir
+
+
+================================================================================
+          CHAPTER 14: SCREENSHOTS AND WALKTHROUGH
+================================================================================
+
+14.1 Landing Page
+  Dark-themed hero with "Nail Your Next Interview with AI" heading,
+  gradient "Start Free Trial" button, animated floating card showing
+  Real-Time Voice AI feature. Three feature cards below: Role-Specific
+  Personas, Deep Analytics, Dynamic Difficulty.
+
+14.2 Login Page
+  Centered glassmorphism card with InterviewAI logo, Email and Password
+  fields, gradient "Log In" button, "Don't have an account? Sign up" link.
+
+14.3 Registration Page
+  Similar card with Username, Email, Full Name, Password fields,
+  password strength hint, gradient "Register" button.
+
+14.4 User Dashboard
+  Left sidebar (Dashboard, History, Profile, Settings tabs), welcome
+  header, stat cards (Total Interviews, Avg Score), interview setup
+  with category and difficulty dropdowns, "Initialize Interview" button.
+
+14.5 Admin Dashboard
+  Sidebar with Dashboard, Users, Sessions, Security tabs. Stat cards
+  showing Total Users, Interviews, Avg Score, Cheating Incidents.
+  Top Performers leaderboard, user management with search.
+
+14.6 Interview Screen
+  Webcam picture-in-picture, progress bar, AI interviewer avatar,
+  question number and timer, question text, waveform visualizer,
+  speech-to-text textarea, mic toggle, Next Question button.
+
+14.7 Results Screen
+  Score circle (X.X / 10), score bars for Technical, Communication,
+  Confidence, Fluency, Problem Solving. Key Strengths card, Areas
+  for Improvement card, Actionable Next Steps, Download Report button.
+
+
+================================================================================
+              CHAPTER 15: TESTING AND VALIDATION
+================================================================================
+
+  Test Case                          Expected Result            Status
+  ---------------------------------  -------------------------  ------
+  Register with valid data           201, JWT token             PASS
+  Register with duplicate email      409, error message         PASS
+  Register with weak password        400, requirement msg       PASS
+  Login with valid credentials       200, JWT token             PASS
+  Login with wrong password          401, error message         PASS
+  Access route without token         401, "No token"            PASS
+  Start interview valid category     200, sessionId + question  PASS
+  Start interview invalid category   400, "Invalid category"    PASS
+  Submit empty answer                200, score: 0              PASS
+  Submit detailed answer             200, score: 5-10           PASS
+  End interview                      200, complete report       PASS
+  Admin access as regular user       403, "Access denied"       PASS
+  Rate limit exceeded                429, "Too many requests"   PASS
+
+Browser Compatibility:
+  Google Chrome 120+    : Fully Compatible
+  Microsoft Edge 120+   : Fully Compatible
+  Mozilla Firefox 115+  : Web Speech API limited
+  Safari 17+            : MediaRecorder requires flags
+
+
+================================================================================
+                CHAPTER 16: DEPLOYMENT GUIDE
+================================================================================
+
+16.1 Local Development Setup
+
+  Step 1: Clone repository
+    git clone <repository-url>
+    cd aimock
+
+  Step 2: Install dependencies
+    npm install
+
+  Step 3: Configure environment
+    copy .env.example .env
+    (Edit .env with your API keys)
+
+  Step 4: Start development server
+    npm run dev
+
+  Step 5: Open browser
+    http://localhost:5000
+
+16.2 Environment Variables Required
+
+  PORT=5000
+  NODE_ENV=production
+  MONGODB_URI=mongodb+srv://...
+  JWT_SECRET=<strong-random-string>
+  JWT_EXPIRE=7d
+  GEMINI_API_KEY=<your-key>
+  ASSEMBLYAI_API_KEY=<your-key>
+  MURF_API_KEY=<your-key>
+
+
+================================================================================
+              CHAPTER 17: FUTURE ENHANCEMENTS
+================================================================================
+
+  Phase    Feature                   Description
+  ------   -----------------------   ----------------------------------
+  Phase 1  PDF Report Export          Downloadable interview reports
+  Phase 1  Email Notifications        Report summaries via email
+  Phase 2  Video Playback             Review recorded sessions
+  Phase 2  Multi-Language Support     Hindi, Spanish, French interviews
+  Phase 2  Resume-Based Questions     Parse resume for targeted Q's
+  Phase 3  Leaderboard System         Compare scores with others
+  Phase 3  AI Emotion Analysis        Detect confidence from face
+  Phase 3  Group Interviews           Panel interview format
+  Phase 4  Mobile App                 React Native cross-platform
+  Phase 4  LMS Integration            Connect with Moodle, Canvas
+
+
+================================================================================
+                    CHAPTER 18: CONCLUSION
+================================================================================
+
+The AI-Powered Mock Interview Web Application (InterviewAI) successfully
+demonstrates the integration of modern web technologies with artificial
+intelligence to create a practical, production-grade interview preparation
+platform.
+
+Key Achievements:
+
+1. Complete Full-Stack Implementation: 7,865+ lines of well-structured,
+   modular code across 36 files implementing the entire MVC architecture.
+
+2. Triple AI Integration: Successfully integrated Google Gemini (question
+   generation + evaluation), AssemblyAI (speech-to-text), and Murf AI
+   (text-to-speech) with graceful fallback mechanisms.
+
+3. Robust Security: JWT authentication, bcrypt password hashing, role-based
+   authorization, rate limiting, input sanitization, and comprehensive
+   error handling.
+
+4. Intelligent Proctoring: Multi-layered anti-cheating system with tab switch
+   detection, fullscreen enforcement, keyboard shortcut blocking, and
+   progressive 3-strike enforcement.
+
+5. Professional UI/UX: Modern dark-theme dashboard with glassmorphism,
+   responsive design, smooth animations, and 6 distinct application views.
+
+6. Admin Dashboard: Complete user management, session monitoring, and
+   security log review capabilities.
+
+7. Scalable Architecture: MongoDB connection pooling, modular service layer,
+   and cloud-deployment readiness.
+
+This project serves as a comprehensive portfolio piece demonstrating
+proficiency in full-stack web development, AI integration, database design,
+security implementation, and modern UI/UX design - making it highly suitable
+for internship interviews, final year project demonstrations, and technical
+viva presentations.
+
+
+================================================================================
+              CHAPTER 19: REFERENCES AND BIBLIOGRAPHY
+================================================================================
+
+1.  Express.js Documentation - https://expressjs.com/
+2.  MongoDB Documentation - https://docs.mongodb.com/
+3.  Mongoose ODM Guide - https://mongoosejs.com/docs/
+4.  Google Gemini API - https://ai.google.dev/docs
+5.  AssemblyAI API Reference - https://www.assemblyai.com/docs
+6.  Murf AI API Documentation - https://murf.ai/resources/docs
+7.  JSON Web Tokens (RFC 7519) - https://jwt.io/
+8.  bcrypt.js - https://github.com/dcodeIO/bcrypt.js
+9.  MDN: MediaRecorder API - https://developer.mozilla.org
+10. MDN: Web Speech API - https://developer.mozilla.org
+11. OWASP Security Best Practices - https://owasp.org/
+12. Node.js Best Practices - https://github.com/goldbergyoni
+13. Helmet.js - https://helmetjs.github.io/
+14. Express Rate Limit - https://github.com/express-rate-limit
+15. Font Awesome Icons - https://fontawesome.com/
+
+
+================================================================================
+        CHAPTER 20: APPENDIX - PROJECT STATISTICS
+================================================================================
+
+A.1 Code Metrics
+
+  Category                 Files    Lines of Code
+  -----------------------  ------   -------------
+  Backend Controllers      3        1,309
+  Database Models          4        549
+  API Routes               3        92
+  AI Services              3        663
+  Middleware               4        192
+  Utilities                3        159
+  Frontend JavaScript      6        1,823
+  HTML                     1        549
+  CSS                      1        725
+  Server + Config          2        155
+  TOTAL (core)             30       6,216
+  Documentation/Other      6        1,649
+  GRAND TOTAL              36       7,865
+
+A.2 API Endpoint Summary
+
+  Category              Count
+  --------------------  ------
+  Auth Endpoints        8
+  Interview Endpoints   7
+  Admin Endpoints       9
+  Health Check          1
+  TOTAL ENDPOINTS       25
+
+A.3 Database Collections
+
+  Collection             Fields     Indexes
+  ---------------------  ---------  ----------
+  Users                  28         2 unique
+  InterviewSessions      25         2 compound
+  InterviewResponses     18         2 compound
+  APILogs                14         3 + TTL
+
+================================================================================
+
+Project Title     : AI-Powered Mock Interview Web Application
+Total Lines       : 7,865+
+Total Files       : 36+
+API Endpoints     : 25
+DB Collections    : 4
+AI Services       : 3 (Google Gemini, AssemblyAI, Murf AI)
+Status            : Production Ready
+
+Report generated  : May 2026
+
+================================================================================
